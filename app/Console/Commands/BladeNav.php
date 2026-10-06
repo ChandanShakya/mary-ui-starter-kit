@@ -2,25 +2,15 @@
 
 namespace App\Console\Commands;
 
+use Illuminate\Console\Attributes\Description;
+use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
 use Illuminate\Container\Container;
 
+#[Description('List view components aliases')]
+#[Signature('blade-nav:components-aliases')]
 class BladeNav extends Command
 {
-    /**
-     * The console command description.
-     *
-     * @var string
-     */
-    protected $description = 'List view components aliases';
-
-    /**
-     * The name and signature of the console command.
-     *
-     * @var string
-     */
-    protected $signature = 'blade-nav:components-aliases';
-
     /**
      * Execute the console command.
      */

@@ -2,11 +2,9 @@
 
 use App\Models\User;
 use Livewire\Attributes\Layout;
-use Livewire\Attributes\Rule;
 use Livewire\Attributes\Title;
 use Livewire\Component;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\Http;
 use Livewire\Attributes\Validate;
 
 new
@@ -46,7 +44,7 @@ class extends Component {
 
         auth()->login($user);
 
-        request()->session()->regenerate();
+        session()->regenerate();
 
         $user->sendEmailVerificationNotification();
 

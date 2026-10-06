@@ -86,9 +86,9 @@ After running the migrations and seeders, you can login with the following crede
 
 ## Requirements
 
-- PHP 8.2+
+- PHP 8.4+
 - Composer
-- Node.js & NPM
+- Node.js 22.12+ & Bun (or NPM)
 
 ## Contributing
 

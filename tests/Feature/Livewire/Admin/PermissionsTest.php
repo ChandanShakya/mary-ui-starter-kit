@@ -1,8 +1,17 @@
 <?php
 
-use Livewire\Volt\Volt;
+use App\Models\User;
+
+use function Pest\Laravel\get;
 
 it('renders the permissions component', function () {
-    Volt::test('admin.permissions.index')
-        ->assertSee('Expected content in the permissions component');
+    $this->seed();
+
+    $admin = User::where('email', 'admin@example.com')->firstOrFail();
+
+    $this->actingAs($admin);
+
+    $response = get('/admin/permissions');
+
+    $response->assertStatus(200);
 });

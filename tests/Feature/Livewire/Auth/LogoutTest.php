@@ -1,8 +1,18 @@
 <?php
 
-use Livewire\Volt\Volt;
+use App\Models\User;
 
-it('renders the logout component', function () {
-    Volt::test('auth.logout')
-        ->assertSee('Expected content in the logout component');
+use function Pest\Laravel\get;
+
+it('logs the user out', function () {
+    $this->seed();
+
+    $user = User::where('email', 'user@example.com')->firstOrFail();
+
+    $this->actingAs($user);
+
+    $response = get('/logout');
+
+    $response->assertRedirect('/');
+    $this->assertGuest();
 });

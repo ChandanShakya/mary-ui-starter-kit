@@ -1,7 +1,8 @@
 <?php
 
+use Livewire\Livewire;
+
 use function Pest\Laravel\get;
-use function Pest\Laravel\post;
 
 it('renders the login component', function () {
     $response = get('/login');
@@ -10,20 +11,21 @@ it('renders the login component', function () {
 });
 
 it('validates login inputs', function () {
-    $response = post('/login', [
-        'email' => '',
-        'password' => '',
-    ]);
-
-    $response->assertSessionHasErrors(['email', 'password']);
+    Livewire::test('auth.login')
+        ->set('email', '')
+        ->set('password', '')
+        ->call('login')
+        ->assertHasErrors(['email', 'password']);
 });
 
 it('logs in with valid credentials', function () {
-    $response = post('/login', [
-        'email' => 'user@example.com',
-        'password' => 'password',
-    ]);
+    $this->seed();
 
-    $response->assertRedirect('/dashboard');
+    Livewire::test('auth.login')
+        ->set('email', 'user@example.com')
+        ->set('password', 'password')
+        ->call('login')
+        ->assertRedirect('/');
+
     $this->assertAuthenticated();
 });

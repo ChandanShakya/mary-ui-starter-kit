@@ -3,7 +3,6 @@
 use Livewire\Component;
 use Illuminate\Support\Facades\Password;
 use Livewire\Attributes\Layout;
-use Livewire\Attributes\Rule;
 use Livewire\Attributes\Title;
 
 new

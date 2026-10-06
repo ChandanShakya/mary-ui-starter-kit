@@ -1,8 +1,17 @@
 <?php
 
-use Livewire\Volt\Volt;
+use App\Models\User;
+
+use function Pest\Laravel\get;
 
 it('renders the dashboard component', function () {
-    Volt::test('dashboard')
-        ->assertSee('Expected content in the dashboard component');
+    $this->seed();
+
+    $user = User::where('email', 'user@example.com')->firstOrFail();
+
+    $this->actingAs($user);
+
+    $response = get('/dashboard');
+
+    $response->assertStatus(200);
 });

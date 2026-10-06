@@ -1,8 +1,17 @@
 <?php
 
-use Livewire\Volt\Volt;
+use App\Models\User;
+
+use function Pest\Laravel\get;
 
 it('renders the profile component', function () {
-    Volt::test('profile')
-        ->assertSee('Expected content in the profile component');
+    $this->seed();
+
+    $user = User::where('email', 'user@example.com')->firstOrFail();
+
+    $this->actingAs($user);
+
+    $response = get('/profile');
+
+    $response->assertStatus(200);
 });

@@ -1,7 +1,6 @@
 <?php
 
 use Livewire\Attributes\Layout;
-use Livewire\Attributes\Rule;
 use Livewire\Attributes\Title;
 use Livewire\Component;
 use Livewire\Attributes\Validate;
@@ -32,7 +31,7 @@ class extends Component {
         if (auth()->attempt($credentials)) {
             $user = auth()->user();
 
-            request()->session()->regenerate();
+            session()->regenerate();
 
             // If email is not verified, redirect to verification page
             if (!$user->hasVerifiedEmail()) {

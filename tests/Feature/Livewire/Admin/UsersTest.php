@@ -1,8 +1,17 @@
 <?php
 
-use Livewire\Volt\Volt;
+use App\Models\User;
+
+use function Pest\Laravel\get;
 
 it('renders the users component', function () {
-    Volt::test('admin.users.index')
-        ->assertSee('Expected content in the users component');
+    $this->seed();
+
+    $admin = User::where('email', 'admin@example.com')->firstOrFail();
+
+    $this->actingAs($admin);
+
+    $response = get('/admin/users');
+
+    $response->assertStatus(200);
 });
