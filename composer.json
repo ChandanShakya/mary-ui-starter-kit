@@ -42,7 +42,6 @@
         "spatie/laravel-permission": "^8.3"
     },
     "require-dev": {
-        "driftingly/rector-laravel": "^2.1.9",
         "fakerphp/faker": "^1.24.1",
         "laravel/pail": "^1.2.6",
         "laravel/pint": "^1.27.1",
