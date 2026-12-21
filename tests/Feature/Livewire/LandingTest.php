@@ -13,7 +13,7 @@ it('renders the landing component', function () {
     $response->assertSeeLivewire('landing');
 
     // Assert that specific content is visible on the page
-    $response->assertSee('Welcome to Our Platform');
+    $response->assertSee(config('mary.brand.name'));
     $response->assertSee('Get started with your journey today');
     $response->assertSee('Login');
     $response->assertSee('Register');

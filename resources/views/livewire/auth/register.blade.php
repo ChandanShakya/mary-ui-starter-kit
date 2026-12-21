@@ -35,7 +35,7 @@ class extends Component {
     {
         $data = $this->validate();
 
-        $data['avatar'] = config('mary.brand.logo', '/empty-user.jpg');
+        $data['avatar'] = config('mary.brand.logo', '/empty-user.png');
         $data['password'] = Hash::make($data['password']);
 
         $user = User::create($data);

@@ -42,17 +42,17 @@ class RolesAndPermissionsSeeder extends Seeder
         ];
 
         foreach ($permissions as $permission) {
-            Permission::create(['name' => $permission]);
+            Permission::firstOrCreate(['name' => $permission]);
         }
 
         // Create user role and assign permissions
-        $userRole = Role::create(['name' => $userRoleName]);
+        $userRole = Role::firstOrCreate(['name' => $userRoleName]);
         $userRole->givePermissionTo([
             'access dashboard',
         ]);
 
         // Create admin role and assign permissions
-        $adminRole = Role::create(['name' => $adminRoleName]);
+        $adminRole = Role::firstOrCreate(['name' => $adminRoleName]);
         $adminRole->givePermissionTo(Permission::all());
     }
 }

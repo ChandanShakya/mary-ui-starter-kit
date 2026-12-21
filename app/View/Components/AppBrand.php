@@ -22,7 +22,7 @@ class AppBrand extends Component
         ?string $logo = null
     ) {
         $this->name = $name ?? config('mary.brand.name', 'Mary UI');
-        $this->logo = $logo ?? config('mary.brand.logo', '/empty-user.jpg');
+        $this->logo = $logo ?? config('mary.brand.logo', '/empty-user.png');
     }
 
     /**

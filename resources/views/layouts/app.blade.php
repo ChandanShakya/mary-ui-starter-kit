@@ -11,7 +11,7 @@
 <body class="min-h-screen font-sans antialiased bg-base-200">
 
     {{-- NAVBAR mobile only --}}
-    <x-nav sticky class="lg:hidden">
+    <x-nav sticky class="lg:hidden {{ config('mary.navbar_class', 'shadow-sm') }}">
         <x-slot:brand>
             <x-app-brand />
         </x-slot:brand>
@@ -43,7 +43,7 @@
                     @if($user->hasVerifiedEmail() || !config('mary.features.email_verification'))
                         {{-- Dashboard (requires verified email if verification is enabled) --}}
 
-                        @if(config('mary.features.admin_panel') && $user->hasRole('admin'))
+                        @if(config('mary.features.admin_panel') && $user->hasRole(config('mary.roles.admin', 'admin')))
                             {{-- Admin only menu items (requires verified email) --}}
                             <x-menu-sub title="Administration" icon="o-cog">
                                 <x-menu-item title="Users" icon="o-users" link="/admin/users" />

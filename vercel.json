@@ -4,7 +4,6 @@
     "functions": {
         "api/index.php": { "runtime": "vercel-php@0.9.0" }
     },
-    "regions": ["bom1"],
     "routes": [
         {
             "src": "/(.*\\.(?:css|js|png|jpg|jpeg|gif|svg|ico|ttf|woff|woff2|eot|otf|webp|avif|txt))$",
@@ -16,18 +15,13 @@
         }
     ],
     "env": {
-        "APP_NAME": "Mary",
-        "APP_ENV": "production",
-        "APP_DEBUG": "true",
-        "APP_URL": "https://mary.chandanshakya.com.np",
-
         "APP_CONFIG_CACHE": "/tmp/config.php",
         "APP_EVENTS_CACHE": "/tmp/events.php",
         "APP_PACKAGES_CACHE": "/tmp/packages.php",
         "APP_ROUTES_CACHE": "/tmp/routes.php",
         "APP_SERVICES_CACHE": "/tmp/services.php",
         "VIEW_COMPILED_PATH": "/tmp/storage/framework/views",
-	"LIVEWIRE_TEMPORARY_FILE_UPLOAD_DIRECTORY": "/tmp",
+        "LIVEWIRE_TEMPORARY_FILE_UPLOAD_DIRECTORY": "/tmp",
         "CACHE_DRIVER": "array",
         "LOG_CHANNEL": "stderr",
         "SESSION_DRIVER": "cookie"
