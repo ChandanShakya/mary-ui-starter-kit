@@ -16,7 +16,7 @@ class extends Component {
 
 <div class="min-h-screen flex flex-col items-center justify-center p-4">
     <div class="text-center mb-8">
-        <h1 class="text-4xl font-bold mb-4">Welcome to Our Platform</h1>
+        <h1 class="text-4xl font-bold mb-4">{{ config('mary.brand.name', 'Mary UI') }}</h1>
         <p class="text-lg text-gray-600">Get started with your journey today</p>
         @if (session('verified'))
             <div class="mt-4">
@@ -34,4 +34,4 @@ class extends Component {
             <x-button label="Register" link="/register" icon="o-user-plus" class="btn-ghost" />
         @endauth
     </div>
-</div> 
+</div>

@@ -61,7 +61,6 @@ class extends Component {
         }
     }
 };
-
 ?>
 
 <div class="md:w-96 mx-auto mt-20">
@@ -81,4 +80,4 @@ class extends Component {
             </x-slot:actions>
         </x-form>
     </x-card>
-</div> 
+</div>

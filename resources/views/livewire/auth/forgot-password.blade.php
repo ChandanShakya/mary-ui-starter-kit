@@ -20,11 +20,11 @@ class extends Component {
     public function sendResetLink()
     {
         $this->validate();
-        
+
         $status = Password::sendResetLink(
             ['email' => $this->email]
         );
-        
+
         if ($status === Password::RESET_LINK_SENT) {
             $this->status = __($status);
             $this->email = '';
@@ -33,7 +33,6 @@ class extends Component {
         }
     }
 };
-
 ?>
 
 <div class="md:w-96 mx-auto mt-20">
@@ -50,9 +49,9 @@ class extends Component {
             <x-input placeholder="Email" type="email" wire:model="email" icon="o-envelope" required />
 
             <x-slot:actions>
-                <x-button label="Back to login" class="btn-ghost" link="{{ route('login') }}" />
-                <x-button label="Reset Password" type="submit" icon="o-paper-airplane" class="btn-primary" spinner="sendResetLink" />
+                <x-button label="Back to Login" class="btn-ghost" link="/login" />
+                <x-button label="Send Reset Link" type="submit" icon="o-paper-airplane" class="btn-primary" spinner="sendResetLink" />
             </x-slot:actions>
         </x-form>
     </x-card>
-</div> 
+</div>

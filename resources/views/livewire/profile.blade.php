@@ -45,7 +45,7 @@ class extends Component {
         ];
 
         // If email is changed, mark it as unverified and update previously_verified
-        if ($emailChanged) {
+        if ($emailChanged && config('mary.features.email_verification', true)) {
             $wasVerified = $user->hasVerifiedEmail();
             $updateData['email_verified_at'] = null;
             $updateData['previously_verified'] = $wasVerified || $user->previously_verified;
@@ -61,7 +61,7 @@ class extends Component {
         }
 
         // Send verification email and redirect if email was changed
-        if ($emailChanged) {
+        if ($emailChanged && config('mary.features.email_verification', true)) {
             $user->sendEmailVerificationNotification();
         }
         $this->message = 'Profile updated successfully!';
@@ -76,8 +76,8 @@ class extends Component {
         $this->messageType = 'success';
     }
 };
-
 ?>
+
 <div>
     <x-card title="Profile Information" subtitle="Update your account's profile information and email address.">
         <x-form wire:submit="updateProfile">
@@ -85,11 +85,14 @@ class extends Component {
 
             <x-input label="Email" type="email" wire:model="email" required />
 
-            <x-badge :value="auth()->user()->hasVerifiedEmail() ? 'Verified' : 'Unverified'" :class="auth()->user()->hasVerifiedEmail() ? 'badge-success' : 'badge-warning'" />
+            @if(config('mary.features.email_verification', true))
+                <x-badge :value="auth()->user()->hasVerifiedEmail() ? 'Verified' : 'Unverified'" :class="auth()->user()->hasVerifiedEmail() ? 'badge-success' : 'badge-warning'" />
 
-            @unless (auth()->user()->hasVerifiedEmail())
-                <x-button label="Resend Verification Email" wire:click="resendVerification" class="btn-ghost btn-sm" />
-            @endunless
+                @unless (auth()->user()->hasVerifiedEmail())
+                    <x-button label="Resend Verification Email" wire:click="resendVerification" class="btn-ghost btn-sm" />
+                @endunless
+            @endif
+
             <x-input label="Current Password" type="password" wire:model="current_password"
                 hint="Leave empty if you don't want to change your password" />
 

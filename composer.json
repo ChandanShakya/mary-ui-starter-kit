@@ -16,7 +16,9 @@
         "admin-panel",
         "bootstrap",
         "tailwind",
-        "ui-kit"
+        "ui-kit",
+        "template",
+        "boilerplate"
     ],
     "license": "MIT",
     "support": {

@@ -9,11 +9,20 @@ use Illuminate\View\Component;
 class AppBrand extends Component
 {
     /**
+     * The brand configuration.
+     */
+    public string $name;
+    public string $logo;
+
+    /**
      * Create a new component instance.
      */
-    public function __construct()
-    {
-        //
+    public function __construct(
+        ?string $name = null,
+        ?string $logo = null
+    ) {
+        $this->name = $name ?? config('mary.brand.name', 'Mary UI');
+        $this->logo = $logo ?? config('mary.brand.logo', '/empty-user.jpg');
     }
 
     /**
@@ -26,9 +35,9 @@ class AppBrand extends Component
                     <!-- Hidden when collapsed -->
                     <div {{ $attributes->class(["hidden-when-collapsed"]) }}>
                         <div class="flex items-center gap-2">
-                            <x-icon name="o-cube" class="w-6 -mb-1.5 text-purple-500" />
+                            <img src="{{ $logo }}" alt="{{ $name }}" class="w-6 h-6 object-cover rounded-full" />
                             <span class="font-bold text-3xl me-3 bg-gradient-to-r from-purple-500 to-pink-300 bg-clip-text text-transparent ">
-                                MaryUI
+                                {{ $name }}
                             </span>
                         </div>
                     </div>

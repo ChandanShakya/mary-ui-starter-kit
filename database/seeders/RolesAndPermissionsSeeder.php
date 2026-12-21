@@ -14,6 +14,9 @@ class RolesAndPermissionsSeeder extends Seeder
         // Reset cached roles and permissions
         app()[PermissionRegistrar::class]->forgetCachedPermissions();
 
+        $adminRoleName = config('mary.roles.admin', 'admin');
+        $userRoleName = config('mary.roles.user', 'user');
+
         // Create permissions
         $permissions = [
             // User permissions
@@ -43,13 +46,13 @@ class RolesAndPermissionsSeeder extends Seeder
         }
 
         // Create user role and assign permissions
-        $userRole = Role::create(['name' => 'user']);
+        $userRole = Role::create(['name' => $userRoleName]);
         $userRole->givePermissionTo([
             'access dashboard',
         ]);
 
         // Create admin role and assign permissions
-        $adminRole = Role::create(['name' => 'admin']);
+        $adminRole = Role::create(['name' => $adminRoleName]);
         $adminRole->givePermissionTo(Permission::all());
     }
 }

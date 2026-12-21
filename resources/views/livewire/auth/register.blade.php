@@ -35,21 +35,25 @@ class extends Component {
     {
         $data = $this->validate();
 
-        $data['avatar'] = '/empty-user.jpg';
+        $data['avatar'] = config('mary.brand.logo', '/empty-user.jpg');
         $data['password'] = Hash::make($data['password']);
 
         $user = User::create($data);
 
-        $user->assignRole('user');
+        $userRole = config('mary.roles.user', 'user');
+        $user->assignRole($userRole);
 
         auth()->login($user);
 
         session()->regenerate();
 
-        $user->sendEmailVerificationNotification();
+        // Send verification email only if email verification is enabled
+        if (config('mary.features.email_verification', true)) {
+            $user->sendEmailVerificationNotification();
+            return redirect()->route('verification.notice');
+        }
 
-        // Redirect to verification notice page
-        return redirect()->route('verification.notice');
+        return redirect('/');
     }
 }; ?>
 

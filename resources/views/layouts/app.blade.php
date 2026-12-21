@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>{{ isset($title) ? $title . ' - ' . config('app.name') : config('app.name') }}</title>
+    <title>{{ isset($title) ? $title . ' - ' . config('mary.brand.name', 'Mary UI') : config('mary.brand.name', 'Mary UI') }}</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 
@@ -40,22 +40,24 @@
 
                     <x-menu-item title="Dashboard" icon="o-home" link="/dashboard" />
 
-                    @if($user->hasVerifiedEmail())
-                        {{-- Dashboard (requires verified email) --}}
+                    @if($user->hasVerifiedEmail() || !config('mary.features.email_verification'))
+                        {{-- Dashboard (requires verified email if verification is enabled) --}}
 
-                        {{-- Admin only menu items (requires verified email) --}}
-                        @role('admin')
+                        @if(config('mary.features.admin_panel') && $user->hasRole('admin'))
+                            {{-- Admin only menu items (requires verified email) --}}
                             <x-menu-sub title="Administration" icon="o-cog">
                                 <x-menu-item title="Users" icon="o-users" link="/admin/users" />
                                 <x-menu-item title="Roles" icon="o-user-group" link="/admin/roles" />
                                 <x-menu-item title="Permissions" icon="o-key" link="/admin/permissions" />
                             </x-menu-sub>
-                        @endrole
+                        @endif
                     @else
                         {{-- Verification reminder --}}
                         <div class="p-4 mt-2 text-sm bg-yellow-100 border-l-4 border-yellow-500 text-yellow-700">
                             <p>Please verify your email to access all features.</p>
-                            <a href="{{ route('verification.notice') }}" class="text-blue-600 hover:underline">Verify Now</a>
+                            @if(config('mary.features.email_verification'))
+                                <a href="{{ route('verification.notice') }}" class="text-blue-600 hover:underline">Verify Now</a>
+                            @endif
                         </div>
                     @endif
                     {{-- Profile page (always accessible) --}}

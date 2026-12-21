@@ -4,10 +4,10 @@ namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
 
-class DatabaseSeeder extends Seeder
+return new class() extends Seeder
 {
     /**
-     * Seed the application's database.
+     * Run the database seeders.
      */
     public function run(): void
     {
@@ -16,4 +16,4 @@ class DatabaseSeeder extends Seeder
             DefaultUsersSeeder::class,
         ]);
     }
-}
+};

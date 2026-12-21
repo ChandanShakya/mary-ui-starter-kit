@@ -33,8 +33,8 @@ class extends Component {
 
             session()->regenerate();
 
-            // If email is not verified, redirect to verification page
-            if (!$user->hasVerifiedEmail()) {
+            // If email verification is enabled and email is not verified, redirect to verification page
+            if (config('mary.features.email_verification', true) && !$user->hasVerifiedEmail()) {
                 return redirect()->route('verification.notice');
             }
 
@@ -55,11 +55,13 @@ class extends Component {
             <x-input placeholder="E-mail" wire:model="email" icon="o-envelope" />
             <x-input placeholder="Password" wire:model="password" type="password" icon="o-key" />
 
-            <div class="text-right mt-2">
-                <a href="{{ route('password.request') }}" class="text-sm text-primary hover:text-primary-focus">
-                    Forgot your password?
-                </a>
-            </div>
+            @if(config('mary.features.email_verification', true))
+                <div class="text-right mt-2">
+                    <a href="{{ route('password.request') }}" class="text-sm text-primary hover:text-primary-focus">
+                        Forgot your password?
+                    </a>
+                </div>
+            @endif
 
             <x-slot:actions>
                 <x-button label="Create an account" class="btn-ghost" link="/register" />
