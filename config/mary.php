@@ -14,14 +14,11 @@ return [
     // Brand configuration
     'brand' => [
         'name' => env('MARY_BRAND_NAME', 'Mary UI Starter Kit'),
-        'logo' => env('MARY_BRAND_LOGO', '/empty-user.jpg'),
+        'logo' => env('MARY_BRAND_LOGO', '/empty-user.png'),
     ],
 
-    // Theme configuration
-    'theme' => [
-        'name' => env('MARY_THEME', 'dreamscape'), // daisyui themes: hobby, dark, light, etc.
-        'navbar_class' => env('MARY_NAVBAR_CLASS', 'bg-base-100 shadow-sm'),
-    ],
+    // Mobile navbar CSS classes (Mary nav already adds bg-base-100 and border classes)
+    'navbar_class' => env('MARY_NAVBAR_CLASS', 'shadow-sm'),
 
     // Default user credentials
     'default_users' => [
@@ -45,7 +42,7 @@ return [
 
     // Feature flags
     'features' => [
-        'email_verification' => env('MARY_EMAIL_VERIFICATION', true),
-        'admin_panel' => env('MARY_ADMIN_PANEL', true),
+        'email_verification' => filter_var(env('MARY_EMAIL_VERIFICATION', true), FILTER_VALIDATE_BOOL),
+        'admin_panel' => filter_var(env('MARY_ADMIN_PANEL', true), FILTER_VALIDATE_BOOL),
     ],
 ];

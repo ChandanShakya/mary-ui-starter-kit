@@ -77,19 +77,21 @@ Route::middleware('auth')->group(function () {
     Route::livewire('/logout', 'auth.logout')->name('logout');
 });
 
-// Protected routes requiring email verification (conditionally enabled)
-if ($emailVerification) {
-    Route::middleware(['auth', 'verified'])->group(function () use ($adminPanel) {
-        // Admin routes (conditionally enabled)
-        if ($adminPanel) {
-            Route::middleware('role:admin')
-                ->prefix('admin')
-                ->name('admin.')
-                ->group(function () {
-                    Route::livewire('/users', 'admin.users.index')->name('users.index');
-                    Route::livewire('/roles', 'admin.roles.index')->name('roles.index');
-                    Route::livewire('/permissions', 'admin.permissions.index')->name('permissions.index');
-                });
-        }
-    });
+// Admin routes (conditionally enabled)
+if ($adminPanel) {
+    $adminRole = config('mary.roles.admin', 'admin');
+    $adminMiddleware = ['auth', 'role:'.$adminRole];
+
+    if ($emailVerification) {
+        $adminMiddleware[] = 'verified';
+    }
+
+    Route::middleware($adminMiddleware)
+        ->prefix('admin')
+        ->name('admin.')
+        ->group(function () {
+            Route::livewire('/users', 'admin.users.index')->name('users.index');
+            Route::livewire('/roles', 'admin.roles.index')->name('roles.index');
+            Route::livewire('/permissions', 'admin.permissions.index')->name('permissions.index');
+        });
 }

@@ -26,23 +26,27 @@ class DefaultUsersSeeder extends Seeder
         $userRole = config('mary.roles.user', 'user');
 
         // Create admin user
-        $admin = User::create([
-            'name' => $adminConfig['name'],
-            'email' => $adminConfig['email'],
-            'password' => Hash::make($adminConfig['password']),
-            'email_verified_at' => now(),
-            'previously_verified' => true,
-        ]);
+        $admin = User::firstOrCreate(
+            ['email' => $adminConfig['email']],
+            [
+                'name' => $adminConfig['name'],
+                'password' => Hash::make($adminConfig['password']),
+                'email_verified_at' => now(),
+                'previously_verified' => true,
+            ]
+        );
         $admin->assignRole($adminRole);
 
         // Create regular user
-        $user = User::create([
-            'name' => $userConfig['name'],
-            'email' => $userConfig['email'],
-            'password' => Hash::make($userConfig['password']),
-            'email_verified_at' => now(),
-            'previously_verified' => true,
-        ]);
+        $user = User::firstOrCreate(
+            ['email' => $userConfig['email']],
+            [
+                'name' => $userConfig['name'],
+                'password' => Hash::make($userConfig['password']),
+                'email_verified_at' => now(),
+                'previously_verified' => true,
+            ]
+        );
         $user->assignRole($userRole);
     }
 }
